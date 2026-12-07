@@ -1,179 +1,59 @@
-# CivicFlow – Smart Complaint Management System
+# CivicFlow — Complaint Management System
 
-A full-stack web application designed to streamline complaint registration, tracking, and resolution within organizations and institutions. CivicFlow enables users to submit complaints, monitor their status, and receive updates, while administrators can efficiently manage and resolve complaints through a dedicated dashboard.
+CivicFlow is a complaint management application with a Spring Boot backend and a browser-based HTML/CSS/JavaScript frontend.
 
----
-
-## Live Demo
-
-### Frontend
-[Your Frontend Deployment Link]
-
-### Backend API
-[Your Backend Deployment Link]
-
----
-
-## Project Highlights
-
-- Full Stack Java Application
-- JWT Authentication & Authorization
-- Spring Security Integration
-- Role-Based Access Control
-- Complaint Tracking System
-- Auto Priority Detection
-- Responsive Admin Dashboard
-- RESTful API Architecture
-- MySQL Database Integration
-- Deployed on Netlify & Render
-
----
-
-## Features
-
-### User Features
-- User Registration & Login
-- Secure JWT Authentication
-- Submit New Complaints
-- Track Complaint Status
-- View Complaint History
-- User Dashboard
-- Profile Management
-
-### Admin Features
-- Admin Dashboard
-- Manage Complaints
-- Update Complaint Status
-- Manage Users
-- Complaint Analytics
-- Department-wise Complaint Management
-- Activity Monitoring
-
-### Smart Features
-- Auto Priority Detection
-- Role-Based Access Control
-- BCrypt Password Encryption
-- Secure REST APIs
-- Real-Time Complaint Tracking
-
----
-
-## System Architecture
+## Repository layout
 
 ```text
-User
-  ↓
-Frontend (HTML, CSS, JavaScript)
-  ↓
-REST APIs
-  ↓
-Spring Boot Backend
-  ↓
-MySQL Database
+.
+├── backend/                 # Spring Boot application (Maven)
+│   ├── src/main/java/       # Controllers, services, security, entities
+│   ├── src/main/resources/
+│   ├── src/test/
+│   ├── pom.xml
+│   ├── mvnw
+│   └── Dockerfile
+├── frontend/                # Static HTML, CSS and JavaScript client
+│   ├── CSS/
+│   ├── JavaScript/
+│   └── *.html
+├── assets/screenshots/       # README screenshots
+├── .gitignore
+└── README.md
 ```
 
----
+## Technology
 
-## Tech Stack
+- Backend: Java, Spring Boot, Spring Security, JWT, Spring Data JPA
+- Frontend: HTML, CSS, JavaScript, Bootstrap and Chart.js
+- Database: MySQL
 
-**Backend:** Java, Spring Boot, Spring Security, JWT Authentication, Hibernate / JPA, Maven
+## Run the backend
 
-**Frontend:** HTML5, CSS3, JavaScript, Bootstrap, Chart.js
+From the repository root:
 
-**Database:** MySQL
+```bash
+cd backend
+./mvnw spring-boot:run
+```
 
-**Tools:** Git, GitHub, Netlify, Render, VS Code, Postman
+On Windows PowerShell:
 
----
+```powershell
+cd backend
+.mvnw.cmd spring-boot:run
+```
 
-## Project Modules
+Configure the database connection in `backend/src/main/resources/application.properties` before starting the application. Do not commit real database passwords or signing secrets.
 
-**Authentication Module** — User Registration, Login, JWT Token Generation, Role-Based Authentication
+## Frontend
 
-**Complaint Management Module** — Complaint Creation, Tracking, Status Updates
-
-**User Dashboard** — Submit Complaints, View History, Track Status
-
-**Admin Dashboard** — Complaint Analytics, User Management, Resolution
-
-**Department Management** — Department-wise Routing, Complaint Assignment
-
-**Activity Tracking** — Recent Activities, Complaint Updates, User Actions
-
----
+Open `frontend/index.html` in a browser or serve the `frontend/` directory with a local static file server. Update the API base URL in the frontend scripts to match the backend address.
 
 ## Screenshots
 
-### Register Page
-![Register Page](/Project-Image/register.png)
+Screenshots are stored in [assets/screenshots](./assets/screenshots).
 
-### Login Page
-![Login Page](/Project-Image/login.png)
+## Project status
 
-### User Dashboard
-![User Dashboard](/Project-Image/User_Dashboard.png)
-
-### Admin Dashboard
-![Admin Dashboard](/Project-Image/Admin-Dash.jpeg)
-
-### Complaint Submission
-![Complaint Form](/Project-Image/Complaint_Page.png)
-
-### Complaint Tracking Page
-![Complaint Tracking Page](/Project-Image/Complaint_Tracking.png)
-
-### All Users Page
-![All Users](/Project-Image/All_users.png)
-
-### All Complaints Page
-![All Complaints Page](/Project-Image/All_Complaints.png)
-
----
-
-## Installation & Setup
-
-### Clone Repository
-```bash
-git clone [Your GitHub Repo URL]
-```
-
-### Backend Setup
-```bash
-cd Complaint-Management-System
-mvn spring-boot:run
-```
-
-### Configure Database
-Update `application.properties` with your MySQL credentials:
-
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/complaint_db
-spring.datasource.username=root
-spring.datasource.password=your_password
-```
-
-### Run Application
-```bash
-mvn spring-boot:run
-```
-
----
-
-## Future Enhancements
-
-- Email Notifications
-- Complaint Escalation System
-- Mobile Application
-- AI-Based Complaint Categorization Support
-
----
-
-## Developer
-
-**[Your Name]**
-[Your Title, e.g., Java Full Stack Developer]
-[Optional: your GitHub / LinkedIn / portfolio link]
-
----
-
-⭐ If you found this project useful, consider giving it a star.
+This repository contains the application source and setup scaffolding. Deployment URLs and production configuration should be added only after they are verified.
